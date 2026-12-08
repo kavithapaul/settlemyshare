@@ -1,0 +1,9 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body{@apply bg-slate-100 text-slate-900 antialiased}
+@layer components{
+.card{@apply rounded-2xl bg-white p-4 shadow-sm sm:p-6}
+.input{@apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2}
+.btn{@apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 font-medium border border-slate-300 bg-white disabled:opacity-40}
+.primary{@apply border-teal-700 bg-teal-700 text-white}
+}
+:focus-visible{outline:3px solid #0f766e;outline-offset:2px}
