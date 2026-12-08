@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pencil, Trash2, Upload } from 'lucide-react';
 import { Props, uid } from './state';
-import { importSheet } from './import';
+import { downloadTemplate, importSheet } from './import';
 export default function ParticipantManager({ state, update }: Props) {
   const [name, setName] = useState(''), [editing, setEditing] = useState(''), [error, setError] = useState('');
   const [importNote, setImportNote] = useState('');
@@ -42,6 +42,7 @@ export default function ParticipantManager({ state, update }: Props) {
         <input type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={e => { onFile(e.target.files?.[0]); e.target.value = ''; }} />
       </label>
       <p className="mt-2 text-slate-500">Columns: Expense, Paid by, Amount, Shared among (comma-separated names). Blank "Shared among" means everyone.</p>
+      <button type="button" className="btn mt-2" onClick={downloadTemplate}>Download Excel template</button>
       {importNote && <p role="status" className="mt-2 text-teal-800">{importNote}</p>}
     </div>
     {!state.people.length && <p className="text-slate-500">Add everyone on the trip, at least two people.</p>}

@@ -23,6 +23,18 @@ export function parseAmount(v: unknown): number {
   return /^\d+(\.\d{1,2})?$/.test(s) ? Math.round(Number(s) * 100) : 0;
 }
 
+export function downloadTemplate() {
+  const ws = XLSX.utils.aoa_to_sheet([
+    ['Expense', 'Paid by', 'Amount', 'Shared among'],
+    ['Hotel stay', 'Asha', 4500, 'Asha, Vikram, Meera'],
+    ['Taxi to airport', 'Vikram', 1200, ''],
+  ]);
+  ws['!cols'] = [{ wch: 24 }, { wch: 14 }, { wch: 10 }, { wch: 32 }];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Expenses');
+  XLSX.writeFile(wb, 'tripsettle-template.xlsx');
+}
+
 /** Reads the first sheet of an .xlsx/.xls/.csv file and maps rows to expenses.
  *  Columns are matched by header name; names in "shared among" are comma-separated.
  *  Unknown people are appended to the participant list. */
