@@ -36,13 +36,29 @@ export default function Expenses({ state, update }: Props) {
     <section className="card">
       <p className="text-lg font-semibold">Total: {inr(expenses.reduce((s, e) => s + e.amount, 0))}</p>
       {!expenses.length && <p className="text-slate-500">No expenses yet. Add the first one with the form.</p>}
-      <ul className="divide-y">{expenses.map(e => <li key={e.id} className="flex items-start gap-2 py-3">
-        <div className="min-w-0 flex-1 break-words"><p className="font-medium">{e.description}: {inr(e.amount)}</p>
-          <p className="text-sm text-slate-600">{name(e.paidBy)} paid for {e.sharedWith.map(name).join(', ')}</p>
-          {e.notes && <p className="text-sm text-slate-500">{e.notes}</p>}</div>
-        <button className="btn" aria-label={`Edit ${e.description}`} onClick={() => update({ draft: { ...e, notes: e.notes ?? '', amount: String(e.amount / 100) } })}><Pencil size={16} /></button>
-        <button className="btn" aria-label={`Delete ${e.description}`} onClick={() => { if (confirm('Delete this expense?')) update({ expenses: expenses.filter(x => x.id !== e.id), draft: d.id === e.id ? blank : d }); }}><Trash2 size={16} /></button>
-      </li>)}</ul>
+      {!!expenses.length && <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead><tr className="border-b text-left text-slate-500">
+            <th className="py-2 pr-3 font-medium">Expense</th>
+            <th className="py-2 pr-3 font-medium">Amount</th>
+            <th className="py-2 pr-3 font-medium">Paid by</th>
+            <th className="py-2 pr-3 font-medium">Shared with</th>
+            <th className="py-2 font-medium"><span className="sr-only">Actions</span></th>
+          </tr></thead>
+          <tbody className="divide-y">{expenses.map(e => <tr key={e.id}>
+            <td className="py-2 pr-3 font-medium">
+              {e.description}{e.notes && <span className="block text-xs font-normal text-slate-500">{e.notes}</span>}
+            </td>
+            <td className="py-2 pr-3 whitespace-nowrap">{inr(e.amount)}</td>
+            <td className="py-2 pr-3">{name(e.paidBy)}</td>
+            <td className="py-2 pr-3">{e.sharedWith.map(name).join(', ')}</td>
+            <td className="py-2 whitespace-nowrap">
+              <button className="btn" aria-label={`Edit ${e.description}`} onClick={() => update({ draft: { ...e, notes: e.notes ?? '', amount: String(e.amount / 100) } })}><Pencil size={16} /></button>
+              <button className="btn" aria-label={`Delete ${e.description}`} onClick={() => { if (confirm('Delete this expense?')) update({ expenses: expenses.filter(x => x.id !== e.id), draft: d.id === e.id ? blank : d }); }}><Trash2 size={16} /></button>
+            </td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
     </section>
   </div>;
 }
