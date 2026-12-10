@@ -32,7 +32,7 @@ export function downloadTemplate() {
   ws['!cols'] = [{ wch: 24 }, { wch: 14 }, { wch: 10 }, { wch: 32 }];
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Expenses');
-  XLSX.writeFile(wb, 'tripsettle-template.xlsx');
+  XLSX.writeFile(wb, 'settlemyshare-template.xlsx');
 }
 
 /** Reads the first sheet of an .xlsx/.xls/.csv file and maps rows to expenses.

@@ -20,7 +20,7 @@ export function SettlementTable({ state }: { state: State }) {
   const name = namer(state);
   const list = settle(summarize(state.people, state.expenses));
   const total = inr(list.reduce((s, t) => s + t.amount, 0));
-  const text = ['TripSettle settlement', ...list.map(t => `${name(t.payerId)} pays ${name(t.payeeId)} ${inr(t.amount)}`), `Total: ${total}`].join('\n');
+  const text = ['SettleMyShare settlement', ...list.map(t => `${name(t.payerId)} pays ${name(t.payeeId)} ${inr(t.amount)}`), `Total: ${total}`].join('\n');
   if (!list.length) return <section className="card">Everyone is settled. No transfers needed.</section>;
   return <section className="card space-y-3">
     <Table head={['Payer', 'Payee', 'Amount']} rows={list.map(t => [name(t.payerId), name(t.payeeId), inr(t.amount)])} />

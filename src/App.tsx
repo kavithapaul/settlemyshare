@@ -17,8 +17,8 @@ export default function App() {
   };
   return <main className="mx-auto max-w-3xl space-y-4 p-4">
     <header className="flex items-center justify-between rounded-2xl bg-teal-900 p-4 text-white">
-      <div><h1 className="text-2xl font-bold">Trip Settle</h1>
-        <p className="text-sm text-teal-100">Split group trip expenses fairly — who owes whom</p></div>
+      <div><h1 className="text-2xl font-bold">SettleMyShare</h1>
+        <p className="text-sm text-teal-100">Split group expenses fairly — who owes whom</p></div>
       <button className="underline" onClick={() => { if (confirm('Reset the trip? All names and expenses will be deleted.')) { reset(); setVersion(version + 1); setError(''); } }}>Reset trip</button>
     </header>
     <nav aria-label="Progress"><ol className="grid grid-cols-4 gap-1 text-xs sm:text-sm">{steps.map((s, i) => <li key={s}>
