@@ -11,11 +11,11 @@ Install Node.js 22, then:
 
 ## Publish free on GitHub Pages
 1. Create a free account at github.com.
-2. New repository, name it `tripsettle`, choose **Public**.
+2. New repository, name it `settlemyshare`, choose **Public**.
 3. Upload everything in this folder, including the `.github` folder and `package-lock.json`, to the `main` branch. GitHub Desktop is the easiest way: clone the empty repository, copy the files in, commit, push.
 4. In the repository: Settings > Pages > Source: **GitHub Actions**.
 5. Actions tab > Deploy to GitHub Pages > Run workflow.
-6. Your site: `https://YOUR-USERNAME.github.io/tripsettle/`
+6. Your site: `https://YOUR-USERNAME.github.io/settlemyshare/`
 
 Later pushes to `main` redeploy automatically. For a custom base path, set the `BASE_PATH` environment variable when building.
 

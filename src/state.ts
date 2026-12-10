@@ -5,7 +5,7 @@ export const blank: Draft = { description: '', paidBy: '', amount: '', sharedWit
 export type State = { step: number; people: Participant[]; expenses: Expense[]; draft: Draft };
 export type Props = { state: State; update: (p: Partial<State>) => void };
 const empty: State = { step: 0, people: [], expenses: [], draft: blank };
-const KEY = 'tripsettle-v1';
+const KEY = 'settlemyshare-v1';
 export const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 export function useTrip() {
   const [state, set] = useState<State>(() => {
