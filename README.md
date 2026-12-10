@@ -1,4 +1,4 @@
-# SettleMyShare
+# Settle My Share
 Split group trip expenses and see who pays whom. No sign-up or server; data stays in your browser.
 
 ## Run locally
