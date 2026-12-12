@@ -67,8 +67,20 @@ export async function importSheet(file: File, people: Participant[]): Promise<Im
     return idByName.get(k)!;
   };
 
+  const dataRows = rows.slice(1);
+  // First pass: register every name so a blank "shared among" means the whole group,
+  // not just the people seen in earlier rows.
+  dataRows.forEach(r => {
+    const payerName = String(r[col.paidBy] ?? '').trim();
+    if (payerName) personId(payerName);
+    if (col.shared >= 0) String(r[col.shared] ?? '').split(/[,;]/).forEach(s => {
+      const n = s.trim().replace(/\s+/g, ' ');
+      if (n) personId(n);
+    });
+  });
+
   const expenses: Expense[] = [], errors: string[] = [];
-  rows.slice(1).forEach((r, i) => {
+  dataRows.forEach((r, i) => {
     const rowNo = i + 2;
     const description = String(r[col.description] ?? '').trim();
     const payerName = String(r[col.paidBy] ?? '').trim();
